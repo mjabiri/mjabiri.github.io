@@ -1,2 +1,102 @@
-<h1>Mohammad Jabiri</h1>
-<p>Portfolio coming soon.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Jabiri | Junior Software Developer &amp; AI Integration</title>
+<meta name="description" content="Projects by Mohammad Jabiri, a junior software developer working in JavaScript and C#.">
+<meta property="og:title" content="Mohammad Jabiri | Junior Software Developer &amp; AI Integration">
+<meta property="og:description" content="Web apps, a console game and tested code in JavaScript and C#.">
+<meta property="og:url" content="https://mjabiri.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mjabiri.github.io/images/weather-app.jpg">
+<meta name="theme-color" content="#0f1520">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2387ceeb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%230f1520'%3EMJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header class="intro">
+    <h1><span class="line"><span>Mohammad</span></span> <span class="line"><span>Jabiri</span></span></h1>
+    <div class="about">
+      <p class="role">Junior Software Developer &amp; AI Integration</p>
+      <p class="brief">Computer Science graduate who builds web apps in JavaScript and object-oriented programs in C#. I use AI-assisted Python scripting to automate reporting and improve everyday workflows, and I care about clear, tested code that solves real problems.</p>
+      <p class="links"><a class="linkedin" href="https://www.linkedin.com/in/mohammad-jabiri">LinkedIn</a> <a class="github" href="https://github.com/mjabiri">GitHub</a></p>
+    </div>
+  </header>
+
+  <section class="cards" aria-label="Projects">
+
+    <a class="card wide" href="mood-board/index.html" target="_blank" rel="noopener">
+      <span class="preview"><img src="images/mood-board.jpg" alt="" width="1900" height="840"></span>
+      <span class="text">
+        <span class="title">Mood Board</span>
+        <span class="what">Type a mood and it pops up with its own colour and emoji.</span>
+        <span class="foot"><span>JavaScript</span><span class="go">Open app</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="weather-app/index.html" target="_blank" rel="noopener">
+      <span class="preview"><img src="images/weather-app.jpg" alt="" width="1440" height="900"></span>
+      <span class="text">
+        <span class="title">Weather App</span>
+        <span class="what">Search any city for its live weather.</span>
+        <span class="foot"><span>JavaScript, weather API</span><span class="go">Open app</span></span>
+      </span>
+    </a>
+
+    <a class="card" href="creature-combat/index.html" target="_blank" rel="noopener">
+      <span class="preview code" aria-hidden="true"><span>A wild Dragon appears!
+
+Choose your attack:
+1. Normal attack
+2. Special attack
+<i>2</i>
+Mo performs a special
+attack on Dragon for
+20 damage!</span></span>
+      <span class="text">
+        <span class="title">Creature Combat</span>
+        <span class="what">A turn-based console game against goblins, trolls and dragons.</span>
+        <span class="foot"><span>C#</span><span class="go">View code</span></span>
+      </span>
+    </a>
+
+    <a class="card wide" href="bank-account/index.html" target="_blank" rel="noopener">
+      <span class="preview code" aria-hidden="true"><span><i>[Fact]</i>
+public void Withdrawal_ShouldDecreaseBalance()
+{
+    accountBillie.Deposit(100);
+    accountBillie.Withdrawal(20);
+
+    Assert.Equal(80, accountBillie.Balance);
+}</span></span>
+      <span class="text">
+        <span class="title">Bank Account</span>
+        <span class="what">Deposits and withdrawals, with the rules checked by five unit tests.</span>
+        <span class="foot"><span>C#, xUnit</span><span class="go">View code</span></span>
+      </span>
+    </a>
+
+  </section>
+
+  <section class="courses">
+    <h2>Courses and certifications</h2>
+    <ul>
+      <li><strong>Software Development Bootcamp</strong><span>Leep Talent</span></li>
+      <li><strong>BSc Computer Science, 2:1</strong><span>University of Westminster</span></li>
+      <li><strong>Azure Data Scientist Associate <span class="keep">(DP-100)</span></strong><span>Microsoft</span></li>
+      <li><strong>Azure and SQL Fundamentals</strong><span>Microsoft</span></li>
+      <li><strong>DevOps and Software Fundamentals</strong><span>IBM</span></li>
+      <li><strong>Jamf 100</strong><span>Jamf</span></li>
+    </ul>
+  </section>
+
+</main>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
