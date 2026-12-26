@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creature Combat | Mohammad Jabiri</title>
+<style>
+body { margin: 0; background: #141b27; color: #edf1f7; font: 18px/1.6 Helvetica, Arial, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+a { color: #87ceeb; text-underline-offset: 4px; }
+h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 40px 0 16px; }
+h2 { font-size: 22px; margin: 40px 0 12px; }
+p { color: #a9b5c7; max-width: 60ch; margin: 0; }
+pre { background: #0c111a; border-radius: 12px; padding: 24px; overflow-x: auto; font: 14px/1.6 Menlo, Consolas, monospace; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html">Back to portfolio</a>
+<h1>Creature Combat</h1>
+<p>A C# console game. Pick a normal or special attack and try to outlast a random goblin, troll or dragon. It runs in a terminal, so here is the full code.</p>
+<h2>Program.cs</h2>
+<pre><code>using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        //Ask the user to enter their name
+        Console.WriteLine(&quot;Enter your name: &quot;);
+        String playerName = Console.ReadLine(); //Console.ReadLine() pauses program and waits for input
+        
+        //create Player object
+        Player player = new Player(playerName);
+
+        //Test player stats
+        Console.WriteLine(player.GetStats());
+
+        //Display a welcome message
+        Console.WriteLine($@&quot;Welcome, {playerName}&quot;);
+
+        //Continue with menu loop
+        bool playing = true;
+        while (playing)
+        {
+            //Display the main menu options
+            Console.WriteLine($@&quot;
+            Menu
+            1. View player stats
+            2. Fight a creature
+            3. Exit
+            &quot;);
+
+        //Read the user&#x27;s menu choice as a string
+        //We will decide what to do with it using a switch statement
+        string choice = Console.ReadLine();
+
+        try
+        {
+            //The switch checks the value of choice
+            //Each case represents one menu option
+            switch (choice)
+                {
+                    case &quot;1&quot;:
+                        Console.WriteLine(player.GetStats());
+                        break;
+
+                    case &quot;2&quot;:
+                        //create a list of creatures
+                        List&lt;Creature&gt; creatures = new List&lt;Creature&gt;() { new Goblin(), new Troll(), new Dragon() };
+
+                        //Pick random creature to fight
+                        Random rand = new Random();
+                        Creature enemy = creatures[rand.Next(creatures.Count)];
+
+                        Console.WriteLine($&quot;\nA wild {enemy.Name} appears!\n&quot;);
+                        
+                        //Combat loop
+                        while (player.IsAlive() &amp;&amp; enemy.IsAlive())
+                        {
+                            //Player chooses attack type
+                            Console.WriteLine(&quot;\nChoose your attack:&quot;);
+                            Console.WriteLine(&quot;1. Normal attack&quot;);
+                            Console.WriteLine(&quot;2. Special attack&quot;);
+
+                            string attackChoice = Console.ReadLine();
+
+                            if (attackChoice == &quot;1&quot;)
+                            {
+                                player.Attack(enemy);
+                            }
+                            else if (attackChoice == &quot;2&quot;)
+                            {
+                                player.Attack(enemy, 2);
+                            }
+                            else
+                            {
+                                Console.WriteLine(&quot;Invalid choice! You lose your turn&quot;);
+                            }
+
+                            if (!enemy.IsAlive())       //check if enemy died
+                            {
+                                Console.WriteLine($@&quot;{enemy.Name} has been defeated!\n&quot;);
+                            break;
+                            }
+
+                            enemy.Attack(player);        //Enemy attacks
+                            if (!player.IsAlive())
+                            {
+                                Console.WriteLine($&quot;{player.Name} has been defeated! Game Over. \n&quot;);
+                                playing = false;
+                                break;
+                            }
+
+                            //Pause between rounds
+                            Console.WriteLine(&quot;\nPress Enter to continue to next round...&quot;);
+                            Console.ReadLine();
+                        }
+                        break;
+
+                    case &quot;3&quot;:
+                        //Setting playing to false causes the while loop to stop
+                        //This exits the program cleanly
+                        playing = false;
+                        Console.WriteLine($@&quot;Goodbye&quot;);
+                        break;
+
+                    default:
+                        //This runs if the user enters anything other than 1, 2 or 3
+                        Console.WriteLine($@&quot;Invalid choice&quot;);
+                        break;
+                }
+            }
+            catch
+            {
+                //If something unexpected goes wrong, the program will not crash
+                //Instead, this message is shown and the menu continues
+                Console.WriteLine($@&quot;Something went wrong &quot;);
+            }
+        }
+    }
+}
+
+// ========================
+// PLAYER CLASS PLACEHOLDER
+// ========================
+
+class Player
+{
+    //Player fields
+    private int health;
+    private int attackPower;
+    public string Name { get; private set;}
+
+    //Constructor
+    public Player(string name)
+    {
+        Name = name;
+        health = 100;
+        attackPower = 10;
+    }
+
+    //Method to get player stats
+    public string GetStats()
+    {
+        return $&quot;Player: {Name}\nHealth: {health}\nAttack Power: {attackPower}&quot;;
+    }
+
+    // Method reduce health when taking damage
+    public void TakeDamage(int amount)
+    {
+        health -= amount;
+        if (health &lt; 0) health = 0;
+        Console.WriteLine($&quot;{Name} took {amount} damage! Health is now {health}&quot;);
+    }
+
+    //Method to attack creature
+    public void Attack(Creature target)
+    {
+        Console.WriteLine($&quot;{Name} attacks {target.Name} for {attackPower} damage!&quot;);
+        target.TakeDamage(attackPower);
+    }
+
+    //overloaded method: attack with a multiplier (special attack)
+    public void Attack(Creature target, int multiplier)
+    {
+        int damage = attackPower * multiplier;
+        Console.WriteLine($&quot;{Name} performs a special attack on {target.Name} for {damage} damage!&quot;);
+        target.TakeDamage(damage);
+    }
+
+    //Check if player is alive
+    public bool IsAlive()
+    {
+        return health &gt; 0;
+    }
+}
+
+// ===================
+// CREATURE BASE CLASS
+// ===================
+
+abstract class Creature
+
+{
+    public string Name { get; protected set; } //every creature has a name
+    protected int health;
+    protected int attackPower;
+
+    public Creature(string name, int health, int attackPower)
+    {
+        Name = name;
+        this.health = health;
+        this.attackPower = attackPower;
+    }
+
+    //reducing healh
+    public void TakeDamage(int amount)
+    {
+        health -= amount;
+        if (health &lt; 0) health = 0;
+        Console.WriteLine($&quot;{Name} took {amount} damage! Health is now {health}&quot;);
+    }
+
+    //abstract method - every creature must implement their own attack
+    public abstract void Attack(Player player);
+
+    //check if creature is alive
+    public bool IsAlive()
+    {
+        return health &gt; 0;
+    }
+}
+
+// ==================
+// GOBLIN CLASS
+// ==================
+
+class Goblin : Creature
+{
+    public Goblin() : base(&quot;Goblin&quot;, 35, 5) { } //Name, Health, attackPower
+
+    public override void Attack(Player player)
+    {
+        Console.WriteLine($&quot;{Name} swings a club at {player.Name} for {attackPower} damage!&quot;);
+        player.TakeDamage(attackPower);
+    }
+}
+
+// ==================
+// TROLL CLASS
+// ==================
+
+class Troll : Creature
+{
+    public Troll() : base(&quot;Troll&quot;, 50, 8) { } //Name, Health, AttackPower
+
+    public override void Attack(Player player)
+    {
+        Console.WriteLine($&quot;{Name} swings a heavy club at {player.Name} for {attackPower} damage!&quot;);
+        player.TakeDamage(attackPower);
+    }
+}
+
+class Dragon : Creature
+{
+    public Dragon() : base(&quot;Dragon&quot;, 100, 15) { } //Name, Health, AttackPower
+
+    public override void Attack(Player player)
+    {
+        Console.WriteLine($&quot;{Name} breathes fire at {player.Name} for {attackPower} damage!&quot;);
+        player.TakeDamage(attackPower);
+    }
+}</code></pre>
+</main>
+</body>
+</html>

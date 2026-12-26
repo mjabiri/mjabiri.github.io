@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Account | Mohammad Jabiri</title>
+<style>
+body { margin: 0; background: #141b27; color: #edf1f7; font: 18px/1.6 Helvetica, Arial, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+a { color: #87ceeb; text-underline-offset: 4px; }
+h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.05; letter-spacing: -.03em; margin: 40px 0 16px; }
+h2 { font-size: 22px; margin: 40px 0 12px; }
+p { color: #a9b5c7; max-width: 60ch; margin: 0; }
+pre { background: #0c111a; border-radius: 12px; padding: 24px; overflow-x: auto; font: 14px/1.6 Menlo, Consolas, monospace; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html">Back to portfolio</a>
+<h1>Bank Account</h1>
+<p>A C# account class that refuses negative deposits and withdrawals larger than the balance, with five xUnit tests.</p>
+<h2>Account.cs</h2>
+<pre><code>public class Account
+{
+    public string FirstName { get; set; }
+    public string LastName{ get; set; }
+    public int AccountNumber { get; set; }
+    public decimal Balance { get; private set; }
+
+
+    // Constructor
+    public Account(string firstName, string lastName, int accountNumber)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        AccountNumber = accountNumber;
+        Balance = 0;
+    }
+
+    public void Deposit(decimal amount)
+    {
+        if (amount &gt; 0)
+        {
+            Balance += amount;
+            // Balance = Balance + amount
+        }
+    }
+
+    public void Withdrawal(decimal amount)
+    {
+        if (amount &gt; 0 &amp;&amp; amount &lt;= Balance)
+        {
+            Balance -= amount;
+        }
+    }
+}</code></pre>
+<h2>AccountTests.cs</h2>
+<pre><code>using System.ComponentModel;
+using System.Net;
+using System.Reflection;
+
+namespace BankAccountTests;
+
+public class AccountTests
+{
+    [Fact] //Attribute from xunit - &quot;This is a test&quot;
+    public void Constructor_ShouldInitialiseProperties()
+    {
+        // arranger
+        // act
+        Account accountBetty = new Account(&quot;Betty&quot;, &quot;Henderson&quot;, 782346);
+        //assert
+        Assert.Equal(&quot;Betty&quot;, accountBetty.FirstName);
+        Assert.Equal(&quot;Henderson&quot;, accountBetty.LastName);
+        Assert.Equal(782346, accountBetty.AccountNumber);
+        Assert.Equal(0, accountBetty.Balance);
+        
+    }
+
+    [Fact]
+    public void Deposit_ShouldIncreaseBalance()
+    {
+        //arrange
+        Account accountMabel = new Account(&quot;Mabel&quot;, &quot;Harding&quot;, 729874);
+        //act
+        accountMabel.Deposit(150m);
+        //assert
+        Assert.Equal(150, accountMabel.Balance);
+    }
+
+    [Fact]
+    public void Deposit_ShouldNotChangeBalance_WhenAmountIsNegative()
+    {
+        Account accountBella = new Account(&quot;Bella&quot;, &quot;Pavri&quot;, 027590);
+        accountBella.Deposit(-150);
+        Assert.Equal(0, accountBella.Balance);
+    }
+
+    [Fact]
+    public void Withdrawal_ShouldDecreaseBalance()
+    {
+        //arrange
+        Account accountBillie = new Account(&quot;Billie&quot;, &quot;Heap&quot;, 392670); 
+        accountBillie.Deposit(100);
+        // act
+        accountBillie.Withdrawal(20);
+        // assert
+        Assert.Equal(80, accountBillie.Balance);
+    }
+
+    [Fact]
+    public void Withdrawal_ShouldDecreaseBalance_WhenInsufficientFunds()
+    {
+        // arrange
+        Account accountJess = new Account(&quot;Jess&quot;, &quot;Biddles&quot;, 822549);
+        accountJess.Deposit(20);
+        // act
+        accountJess.Withdrawal(50);
+        // assert
+        Assert.Equal(20, accountJess.Balance);
+    }
+}</code></pre>
+</main>
+</body>
+</html>
